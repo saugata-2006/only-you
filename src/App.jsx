@@ -322,25 +322,25 @@ function App() {
             <div className="memory-grid">
               {[
                 {
-    image: "/images/photo1.jpeg",
+    image: import.meta.env.BASE_URL + "images/photo1.jpeg",
     title: "A Beautiful Beginning",
     caption: "Every beautiful story starts somewhere.",
     rotate: "-3deg",
   },
   {
-    image: "/images/photo2.jpeg",
+    image: import.meta.env.BASE_URL + "images/photo2.jpeg",
     title: "Little Happiness",
     caption: "It's the little things that matter most.",
     rotate: "3deg",
   },
   {
-    image: "/images/photo3.jpeg",
+   image: import.meta.env.BASE_URL + "images/photo3.jpeg",
     title: "My Favourite Moments",
     caption: "Some memories never fade away.",
     rotate: "-2deg",
   },
   {
-    image: "/images/photo4.jpeg",
+    image: import.meta.env.BASE_URL + "images/photo4.jpeg",
     title: "Forever Special",
     caption: "You make ordinary moments magical.",
     rotate: "2deg",
@@ -417,12 +417,15 @@ function App() {
     playsInline
     controls
     preload="metadata"
-    poster="/images/video-cover.jpg"
+    poster={import.meta.env.BASE_URL + "images/video-cover.jpg"}
     onPlay={() => setIsPlaying(true)}
     onPause={() => setIsPlaying(false)}
     onEnded={() => setIsPlaying(false)}
   >
-    <source src="/videos/our-moments.mp4" type="video/mp4" />
+    <source
+  src={import.meta.env.BASE_URL + "videos/our-moments.mp4"}
+  type="video/mp4"
+/>
   </video>
 
   {!isPlaying && (
